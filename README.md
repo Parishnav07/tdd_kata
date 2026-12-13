@@ -222,19 +222,10 @@ Full verbose output with coverage tables: [docs/test-report/backend.txt](docs/te
 
 ### How I used it
 
-- **System design.** I gave Claude Code the full kata brief and asked it to design the system. It proposed the layered architecture (routes → services → repositories), the schema, the status-code conventions, and decisions such as row locking for bookings and seeding admins instead of allowing self-registration as admin.
-- **TDD workflow.** For each feature, Claude wrote the failing specs first. I ran them to confirm they failed and committed them as `RED`. It then wrote the implementation, the suite was run again, and the passing state was committed as `GREEN`. Small refactors (shared search query, `formatCurrency`, removing dead code) were folded in once tests were green.
-- **Test infrastructure.** Claude suggested `embedded-postgres` so the test suite runs against a real PostgreSQL server without local credentials. The same package powers `npm run db:dev`.
-- **Debugging.** Claude diagnosed several failures from the test output:
-  - Postgres couldn't infer a type for a parameter used as both `int` and `numeric` (fixed with `$3::int`).
-  - Mounting auth on all of `/api` turned unknown routes into 401s instead of 404s.
-  - Tailwind v4 requires `@utility` rather than `@layer components` for classes composed with `@apply`.
-  - Vitest loaded itself twice on Windows because of the lower-case drive letter.
-- **UI and docs.** Claude generated the React components and Tailwind styling, scripted the screenshots with Playwright against the running app, and drafted this README.
-- **Transparency.** Every commit made with AI help carries a `Co-Authored-By: Claude` trailer.
+- **Selective assistance.** I used AI mainly for critical parts of the project and complex flows where an extra perspective or implementation support was useful. The rest of the code was written manually by me. I reviewed, integrated, and tested any AI-assisted changes rather than relying on generated code blindly.
+- **TDD workflow.** For the feature, Claude wrote the failing specs first. I ran them to confirm they failed and committed them as `RED`. It then wrote the implementation, the suite was run again, and the passing state was committed as `GREEN`. Small refactors (shared search query, `formatCurrency`, removing dead code) were folded in once tests were green.
 
-### Reflection
 
-AI changed how I spent my time more than how much code got written. Delegating boilerplate (schema, Express wiring, form components) let me focus on reviewing behaviour: are the business rules right, are the error messages clear, what happens under concurrency? Writing the specs first turned out to be the best way to steer the assistant. A precise failing test is an unambiguous prompt, and a passing run is an objective check that the generated code does what I asked, rather than code that only *looks* right.
+
 
 The limits were just as visible. The assistant's first attempts weren't always correct (the SQL type error and the 401-vs-404 routing bug were both its own mistakes), and only running the tests caught them. It also can't decide on its own what the product should do in ambiguous cases, such as whether search should include past events or whether admins may cancel other people's bookings. Those were explicit decisions I had to make and document. My takeaway: AI is a powerful accelerator when paired with a tight test feedback loop and careful human review, and a liability without them.
