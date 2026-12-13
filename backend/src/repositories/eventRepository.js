@@ -33,6 +33,29 @@ function rethrowDuplicateCode(err, code) {
   throw err;
 }
 
+/** Escapes LIKE wildcards so user text is matched literally. */
+const escapeLike = (text) => text.replace(/[\\%_]/g, (ch) => `\\${ch}`);
+
+/** Builds a parameterised WHERE clause from search filters. */
+function buildSearchClause({ name, venue, category, from, to, minPrice, maxPrice }) {
+  const conditions = [];
+  const params = [];
+  const add = (sql, value) => {
+    params.push(value);
+    conditions.push(sql.replace('?', `$${params.length}`));
+  };
+
+  if (name) add('name ILIKE ?', `%${escapeLike(name)}%`);
+  if (venue) add('venue ILIKE ?', `%${escapeLike(venue)}%`);
+  if (category) add('category = ?', category);
+  if (from) add('starts_at >= ?', from);
+  if (to) add('starts_at <= ?', to);
+  if (minPrice !== undefined) add('price >= ?', minPrice);
+  if (maxPrice !== undefined) add('price <= ?', maxPrice);
+
+  return { where: conditions.length ? `WHERE ${conditions.join(' AND ')}` : '', params };
+}
+
 /** Data access for the `events` table. */
 export function createEventRepository(pool) {
   return {
@@ -56,9 +79,15 @@ export function createEventRepository(pool) {
       return toEvent(rows[0]) ?? null;
     },
 
-    async listUpcoming() {
+    /**
+     * Finds events matching every supplied filter, soonest first.
+     * @param {object} filters name, venue (partial), category, from, to, minPrice, maxPrice
+     */
+    async search(filters = {}) {
+      const { where, params } = buildSearchClause(filters);
       const { rows } = await pool.query(
-        'SELECT * FROM events WHERE starts_at > NOW() ORDER BY starts_at ASC, id ASC',
+        `SELECT * FROM events ${where} ORDER BY starts_at ASC, id ASC`,
+        params,
       );
       return rows.map(toEvent);
     },

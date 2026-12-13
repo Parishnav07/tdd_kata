@@ -9,6 +9,10 @@ export function eventRoutes({ eventService }) {
     res.json(await eventService.listUpcoming());
   });
 
+  router.get('/search', async (req, res) => {
+    res.json(await eventService.search(req.query));
+  });
+
   router.post('/', requireAdmin, async (req, res) => {
     res.status(201).json(await eventService.create(req.body));
   });

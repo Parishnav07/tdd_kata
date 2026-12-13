@@ -1,5 +1,5 @@
 import { NotFoundError } from '../errors.js';
-import { parseNewEvent, parseEventChanges } from '../validation/eventValidator.js';
+import { parseNewEvent, parseEventChanges, parseSearchFilters } from '../validation/eventValidator.js';
 
 /** Converts a route parameter into a positive integer id, or 404s. */
 export function parseId(raw, resource = 'Event') {
@@ -15,7 +15,9 @@ export function createEventService({ events }) {
   return {
     create: (input) => events.create(parseNewEvent(input)),
 
-    listUpcoming: () => events.listUpcoming(),
+    listUpcoming: () => events.search({ from: new Date() }),
+
+    search: (query) => events.search(parseSearchFilters(query)),
 
     async update(rawId, input) {
       const id = parseId(rawId);

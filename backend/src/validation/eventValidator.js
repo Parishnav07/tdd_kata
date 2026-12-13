@@ -45,6 +45,39 @@ export function parseNewEvent(input = {}) {
   return normalise(input);
 }
 
+const optionalText = (value) => (typeof value === 'string' && value.trim() !== '' ? value.trim() : undefined);
+const numberFromQuery = (value) => (value === undefined || value === '' ? undefined : Number(value));
+
+const searchSchema = {
+  category: [oneOf('Category', EVENT_CATEGORIES)],
+  from: [isoDate('"from" date')],
+  to: [isoDate('"to" date')],
+  minPrice: [nonNegativeNumber('Minimum price')],
+  maxPrice: [nonNegativeNumber('Maximum price')],
+};
+
+/**
+ * Parses search query-string parameters into typed filters.
+ * When no "from" date is supplied, the search is limited to upcoming events.
+ */
+export function parseSearchFilters(query = {}) {
+  const filters = {
+    name: optionalText(query.name),
+    venue: optionalText(query.venue),
+    category: optionalText(query.category),
+    from: optionalText(query.from),
+    to: optionalText(query.to),
+    minPrice: numberFromQuery(query.minPrice),
+    maxPrice: numberFromQuery(query.maxPrice),
+  };
+  const errors = validate(filters, searchSchema, { partial: true });
+  if (errors) throw new ValidationError('Invalid search filters', errors);
+
+  filters.from = filters.from ? new Date(filters.from) : new Date();
+  if (filters.to) filters.to = new Date(filters.to);
+  return filters;
+}
+
 /** Validates a partial event for update; at least one field is required. */
 export function parseEventChanges(input = {}) {
   const changes = normalise(input);
