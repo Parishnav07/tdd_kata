@@ -5,3 +5,4 @@ dist/
 .test-db/
 *.log
 .DS_Store
+.dev-db/

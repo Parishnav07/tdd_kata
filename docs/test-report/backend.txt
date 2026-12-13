@@ -1,0 +1,131 @@
+﻿
+ RUN  v5.1.2 E:/Incubyte/backend
+      Coverage enabled with v8
+
+ ✓ tests/auth.test.js > POST /api/auth/register > creates a user and returns a JWT plus the public user profile 133ms
+ ✓ tests/auth.test.js > POST /api/auth/register > stores a password hash, never the plain password 92ms
+ ✓ tests/auth.test.js > POST /api/auth/register > normalises the email (trimmed, lower-case) 86ms
+ ✓ tests/auth.test.js > POST /api/auth/register > never lets a user register themselves as an admin 81ms
+ ✓ tests/auth.test.js > POST /api/auth/register > rejects a duplicate email with 409 101ms
+ ✓ tests/auth.test.js > POST /api/auth/register > rejects invalid input 0 16ms
+ ✓ tests/auth.test.js > POST /api/auth/register > rejects invalid input 1 14ms
+ ✓ tests/auth.test.js > POST /api/auth/register > rejects invalid input 2 14ms
+ ✓ tests/auth.test.js > POST /api/auth/register > rejects invalid input 3 13ms
+ ✓ tests/auth.test.js > POST /api/auth/login > returns a token for valid credentials 155ms
+ ✓ tests/auth.test.js > POST /api/auth/login > rejects a wrong password with 401 156ms
+ ✓ tests/auth.test.js > POST /api/auth/login > rejects an unknown email with the same 401 message 20ms
+ ✓ tests/auth.test.js > POST /api/auth/login > rejects a request without credentials with 400 16ms
+ ✓ tests/hardening.test.js > robustness > answers malformed JSON with a clear 400 49ms
+ ✓ tests/hardening.test.js > robustness > returns 409 (not 500) when the same email registers twice at once 120ms
+ ✓ tests/hardening.test.js > ensureAdmin (seed script) > creates an admin account that can log in 161ms
+ ✓ tests/hardening.test.js > ensureAdmin (seed script) > promotes an existing user and resets the password, without duplicating 212ms
+ ✓ tests/hardening.test.js > ensureAdmin (seed script) > refuses to seed without an email or with a short password 13ms
+ ✓ tests/events.test.js > authentication on event endpoints > rejects requests without a token with 401 38ms
+ ✓ tests/events.test.js > authentication on event endpoints > rejects an invalid token with 401 20ms
+ ✓ tests/events.test.js > POST /api/events > lets an admin create an event 37ms
+ ✓ tests/events.test.js > POST /api/events > normalises the event code to trimmed upper-case 23ms
+ ✓ tests/events.test.js > POST /api/events > forbids non-admin users with 403 23ms
+ ✓ tests/events.test.js > POST /api/events > rejects a duplicate event code (case-insensitive) with a clear 409 27ms
+ ✓ tests/events.test.js > POST /api/events > rejects an invalid code with 400 51ms
+ ✓ tests/events.test.js > POST /api/events > rejects an invalid name with 400 20ms
+ ✓ tests/events.test.js > POST /api/events > rejects an invalid venue with 400 19ms
+ ✓ tests/events.test.js > POST /api/events > rejects an invalid category with 400 19ms
+ ✓ tests/events.test.js > POST /api/events > rejects an invalid startsAt with 400 18ms
+ ✓ tests/events.test.js > POST /api/events > rejects an invalid startsAt with 400 20ms
+ ✓ tests/events.test.js > POST /api/events > rejects an invalid price with 400 18ms
+ ✓ tests/events.test.js > POST /api/events > rejects an invalid price with 400 19ms
+ ✓ tests/events.test.js > POST /api/events > rejects an invalid seatsAvailable with 400 19ms
+ ✓ tests/events.test.js > POST /api/events > rejects an invalid seatsAvailable with 400 20ms
+ ✓ tests/events.test.js > GET /api/events > lists only upcoming events, soonest first 28ms
+ ✓ tests/events.test.js > PUT /api/events/:id > lets an admin update some or all fields 26ms
+ ✓ tests/events.test.js > PUT /api/events/:id > allows keeping the event its own code 25ms
+ ✓ tests/events.test.js > PUT /api/events/:id > rejects changing the code to one used by another event with 409 29ms
+ ✓ tests/events.test.js > PUT /api/events/:id > rejects invalid fields and empty updates with 400 57ms
+ ✓ tests/events.test.js > PUT /api/events/:id > returns 404 for an unknown event and 403 for non-admins 31ms
+ ✓ tests/events.test.js > PUT /api/events/:id > returns 404 for a non-numeric id 19ms
+ ✓ tests/events.test.js > DELETE /api/events/:id > lets an admin delete an event 25ms
+ ✓ tests/events.test.js > DELETE /api/events/:id > returns 404 for an unknown event and 403 for non-admins 27ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > books tickets, returns the booking and decreases seats available 66ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > stores the booking with the ticket price at the time of booking 31ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > allows booking exactly the remaining seats 25ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > rejects tickets = 0 with 400 and leaves seats unchanged 27ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > rejects tickets = -2 with 400 and leaves seats unchanged 23ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > rejects tickets = 1.5 with 400 and leaves seats unchanged 24ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > rejects tickets = '2' with 400 and leaves seats unchanged 28ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > rejects tickets = null with 400 and leaves seats unchanged 24ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > rejects tickets = undefined with 400 and leaves seats unchanged 25ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > rejects more tickets than seats available with a clear error 25ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > rejects booking a sold-out event 24ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > rejects booking an event that has already started 24ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > returns 404 for an unknown event and 401 without a token 27ms
+ ✓ tests/booking.test.js > POST /api/events/:id/book > never oversells when bookings race for the last seats 199ms
+ ✓ tests/booking.test.js > POST /api/events/:id/add-seats > lets an admin add seats to an event 37ms
+ ✓ tests/booking.test.js > POST /api/events/:id/add-seats > rejects seats = 0 with 400 24ms
+ ✓ tests/booking.test.js > POST /api/events/:id/add-seats > rejects seats = -5 with 400 25ms
+ ✓ tests/booking.test.js > POST /api/events/:id/add-seats > rejects seats = 2.5 with 400 23ms
+ ✓ tests/booking.test.js > POST /api/events/:id/add-seats > rejects seats = '10' with 400 23ms
+ ✓ tests/booking.test.js > POST /api/events/:id/add-seats > rejects seats = undefined with 400 22ms
+ ✓ tests/booking.test.js > POST /api/events/:id/add-seats > forbids non-admins and 404s for unknown events 27ms
+ ✓ tests/myBookings.test.js > GET /api/bookings/me > lists only the caller's bookings, newest first, with event details 85ms
+ ✓ tests/myBookings.test.js > GET /api/bookings/me > returns an empty list when the user has no bookings 24ms
+ ✓ tests/myBookings.test.js > GET /api/bookings/me > requires authentication 26ms
+ ✓ tests/myBookings.test.js > POST /api/bookings/:id/cancel > cancels the booking and returns its tickets to the event 56ms
+ ✓ tests/myBookings.test.js > POST /api/bookings/:id/cancel > only lets the user who made the booking cancel it 32ms
+ ✓ tests/myBookings.test.js > POST /api/bookings/:id/cancel > does not allow an admin to cancel somebody else’s booking either 35ms
+ ✓ tests/myBookings.test.js > POST /api/bookings/:id/cancel > rejects cancelling twice and does not return tickets twice 39ms
+ ✓ tests/myBookings.test.js > POST /api/bookings/:id/cancel > rejects cancelling once the event has started 37ms
+ ✓ tests/myBookings.test.js > POST /api/bookings/:id/cancel > returns 404 for an unknown booking and 401 without a token 33ms
+ ✓ tests/myBookings.test.js > POST /api/bookings/:id/cancel > is safe against two simultaneous cancellations 185ms
+ ✓ tests/search.test.js > GET /api/events/search > requires authentication 43ms
+ ✓ tests/search.test.js > GET /api/events/search > returns all upcoming events, soonest first, when no filter is given 29ms
+ ✓ tests/search.test.js > GET /api/events/search > matches part of the name, case-insensitively 24ms
+ ✓ tests/search.test.js > GET /api/events/search > matches part of the venue 23ms
+ ✓ tests/search.test.js > GET /api/events/search > filters by exact category 25ms
+ ✓ tests/search.test.js > GET /api/events/search > filters by a date range (past events only when "from" reaches back) 29ms
+ ✓ tests/search.test.js > GET /api/events/search > filters by a price range (inclusive) 26ms
+ ✓ tests/search.test.js > GET /api/events/search > combines filters 23ms
+ ✓ tests/search.test.js > GET /api/events/search > treats % and _ in text filters literally 24ms
+ ✓ tests/search.test.js > GET /api/events/search > rejects invalid filter { from: 'yesterday' } with 400 24ms
+ ✓ tests/search.test.js > GET /api/events/search > rejects invalid filter { to: 'soon' } with 400 23ms
+ ✓ tests/search.test.js > GET /api/events/search > rejects invalid filter { minPrice: 'cheap' } with 400 22ms
+ ✓ tests/search.test.js > GET /api/events/search > rejects invalid filter { maxPrice: '-1' } with 400 23ms
+ ✓ tests/search.test.js > GET /api/events/search > rejects invalid filter { category: 'picnic' } with 400 23ms
+ ✓ tests/health.test.js > Application wiring > reports health and connects to the database 55ms
+ ✓ tests/health.test.js > Application wiring > returns a JSON 404 for unknown routes 15ms
+
+ Test Files  7 passed (7)
+      Tests  90 passed (90)
+   Start at  19:31:20
+   Duration  15.31s (tests 63%, import 34%, worker 2%, transform 1%)
+
+    Isolate  7 workers spawned · ~133ms startup each (spawn + environment, per file)
+             at least ~795ms faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |      95 |    90.95 |   98.16 |   94.75 |                   
+ src               |     100 |    66.66 |     100 |     100 |                   
+  config.js        |     100 |       50 |     100 |     100 | 9-13              
+ src/db            |   59.09 |       50 |   66.66 |   59.09 |                   
+  migrate.js       |      40 |       75 |     100 |      40 | 15-20             
+  pool.js          |       0 |        0 |       0 |       0 | 9-12              
+ src/middleware    |    91.3 |    92.85 |     100 |   89.47 |                   
+  errorHandler.js  |      80 |    83.33 |     100 |   77.77 | 22-23             
+ src/repositories  |   93.02 |     82.6 |   96.66 |   93.24 |                   
+  ...Repository.js |     100 |     87.5 |     100 |     100 | 35                
+  ...Repository.js |   94.91 |    83.87 |   94.73 |   93.75 | 33,78-79          
+  ...Repository.js |      75 |    71.42 |     100 |   81.81 | 29-30             
+ src/services      |     100 |    97.87 |     100 |     100 |                   
+  ...ingService.js |     100 |    95.23 |     100 |     100 | 7                 
+ src/validation    |   98.66 |    98.64 |     100 |     100 |                   
+  rules.js         |   97.22 |    97.67 |     100 |     100 | 8                 
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 95% ( 342/360 )
+Branches     : 90.95% ( 181/199 )
+Functions    : 98.16% ( 107/109 )
+Lines        : 94.75% ( 289/305 )
+================================================================================

@@ -1,0 +1,95 @@
+﻿
+ RUN  v5.1.2 E:/Incubyte/frontend
+      Coverage enabled with v8
+
+ ✓ src/utils/eventStatus.test.js > event status helpers > knows whether an event has started 4ms
+ ✓ src/utils/eventStatus.test.js > event status helpers > knows whether an event is sold out 1ms
+ ✓ src/utils/eventStatus.test.js > event status helpers > explains why an event cannot be booked, or returns null 1ms
+ ✓ src/utils/eventStatus.test.js > event status helpers > allows cancelling only confirmed bookings for events that have not started 1ms
+ ✓ src/api/client.test.js > apiRequest > sends JSON and the bearer token, and returns the parsed body 11ms
+ ✓ src/api/client.test.js > apiRequest > serialises query parameters, skipping empty ones 1ms
+ ✓ src/api/client.test.js > apiRequest > returns null for 204 No Content 1ms
+ ✓ src/api/client.test.js > apiRequest > throws an ApiError carrying the server message, status and details 1ms
+ ✓ src/api/client.test.js > apiRequest > notifies the unauthorized handler on 401 responses 4ms
+ ✓ src/api/client.test.js > apiRequest > reports network failures with a friendly message 1ms
+ ✓ src/utils/format.test.js > formatting helpers > formats prices as currency with two decimals 8ms
+ ✓ src/utils/format.test.js > formatting helpers > formats a date-time in a readable way 2ms
+ ✓ src/utils/format.test.js > formatting helpers > pluralises seat counts 1ms
+ ✓ src/components/EventCard.test.jsx > EventCard > shows the event details 191ms
+ ✓ src/components/EventCard.test.jsx > EventCard > calls onBook with the event when "Book" is clicked 85ms
+ ✓ src/components/EventCard.test.jsx > EventCard > disables the Book button when the event is sold out 38ms
+ ✓ src/components/EventCard.test.jsx > EventCard > disables the Book button when the event has already started 28ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > starts at one ticket and shows the running total 336ms
+ ✓ src/pages/AdminPage.test.jsx > AdminPage > loads every event, including past ones 295ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > lists the user's bookings with tickets, total and status 351ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > lists upcoming events 398ms
+ ✓ src/App.test.jsx > App routing > sends visitors who are not logged in to the login page 332ms
+ ✓ src/components/EventCard.test.jsx > EventCard > shows admin actions only when admin handlers are provided 213ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > offers Cancel only on bookings that can still be cancelled 119ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > does not go below 1 or above the seats available 228ms
+ ✓ src/App.test.jsx > App routing > shows the events dashboard to logged-in users, without admin links for customers 125ms
+ ✓ src/App.test.jsx > App routing > shows the admin link to admins and blocks customers from the admin page 52ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > blocks confirmation for an invalid ticket count 140ms
+ ✓ src/App.test.jsx > App routing > redirects customers away from the admin page 39ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > cancels a booking after confirmation and updates its status 207ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > books the tickets and reports the booking 146ms
+ ✓ src/App.test.jsx > App routing > logs out and returns to the login page 156ms
+ ✓ src/App.test.jsx > App routing > redirects logged-in users away from the login page 30ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > shows an error toast if cancelling fails 145ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > shows an empty state with a link to browse events 23ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > shows the server error if the booking fails 61ms
+ ✓ src/pages/AuthPages.test.jsx > LoginPage > logs in, stores the session and goes to the events page 794ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > searches with the chosen filters 565ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > shows an empty state when nothing matches 36ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > opens the booking dialog and refreshes seats after booking 213ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > shows a load error 22ms
+ ✓ src/pages/AuthPages.test.jsx > LoginPage > shows the server error when credentials are wrong 475ms
+ ✓ src/pages/AdminPage.test.jsx > AdminPage > creates an event from the form 1240ms
+ ✓ src/pages/AuthPages.test.jsx > RegisterPage > registers a new account and signs the user in 890ms
+ ✓ src/pages/AdminPage.test.jsx > AdminPage > shows the duplicate-code error from the API and keeps the form open 678ms
+ ✓ src/pages/AdminPage.test.jsx > AdminPage > validates required fields before calling the API 172ms
+ ✓ src/pages/AuthPages.test.jsx > RegisterPage > validates the form before calling the API 651ms
+ ✓ src/pages/AdminPage.test.jsx > AdminPage > edits an event, sending only the changed fields 487ms
+ ✓ src/pages/AdminPage.test.jsx > AdminPage > adds seats to an event 250ms
+ ✓ src/pages/AdminPage.test.jsx > AdminPage > deletes an event after confirmation 145ms
+
+ Test Files  10 passed (10)
+      Tests  50 passed (50)
+   Start at  19:31:38
+   Duration  8.04s (environment 59%, tests 20%, setup 12%, import 4%, transform 3%, worker 2%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   88.46 |    87.08 |   82.35 |   90.54 |                   
+ src               |   66.66 |      100 |   66.66 |   66.66 |                   
+  App.jsx          |   66.66 |      100 |   66.66 |   66.66 | 39                
+ src/api           |   68.08 |    96.15 |   33.33 |   66.66 |                   
+  client.js        |   96.96 |    96.15 |   85.71 |     100 | 58                
+  index.js         |       0 |      100 |       0 |       0 | 4-21              
+ src/components    |    92.2 |    92.24 |    93.1 |   94.16 |                   
+  ...atsDialog.jsx |      75 |    85.71 |     100 |      75 | 16-17,23-24       
+  ...ingDialog.jsx |   88.88 |     87.5 |   85.71 |   95.65 | 56                
+  ...ormDialog.jsx |   98.21 |    97.67 |     100 |     100 | 67                
+  Modal.jsx        |     100 |    66.66 |     100 |     100 | 8                 
+  RouteGuards.jsx  |     100 |    83.33 |     100 |     100 | 22                
+  ...chFilters.jsx |      75 |       50 |    62.5 |   76.92 | 20-21,55          
+ src/context       |   86.79 |    81.81 |   80.95 |   97.67 |                   
+  AuthContext.jsx  |    93.1 |     87.5 |     100 |   96.29 | 11                
+  ToastContext.jsx |   79.16 |    66.66 |   66.66 |     100 | 51                
+ src/pages         |    89.5 |    78.21 |      85 |   91.02 |                   
+  AdminPage.jsx    |   87.09 |    70.83 |   82.75 |   86.27 | 39,65-69,79,130   
+  EventsPage.jsx   |    87.5 |    80.76 |   77.77 |   93.33 | 64,96             
+  ...kingsPage.jsx |   94.11 |    83.87 |   84.61 |   93.54 | 75,143            
+  RegisterPage.jsx |   85.71 |    68.75 |     100 |   89.28 | 41-43             
+ src/utils         |     100 |    94.11 |     100 |     100 |                   
+  categories.js    |     100 |       50 |     100 |     100 | 16                
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 88.46% ( 414/468 )
+Branches     : 87.08% ( 236/271 )
+Functions    : 82.35% ( 140/170 )
+Lines        : 90.54% ( 364/402 )
+================================================================================
