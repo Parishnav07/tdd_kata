@@ -3,8 +3,6 @@
  * Each rule returns an error message string, or null when the value is valid.
  */
 
-export const isBlank = (value) => value === undefined || value === null || String(value).trim() === '';
-
 export const requiredString = (label, { max = 255 } = {}) => (value) => {
   if (typeof value !== 'string' || value.trim() === '') return `${label} is required`;
   if (value.trim().length > max) return `${label} must be at most ${max} characters`;
