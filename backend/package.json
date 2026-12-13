@@ -1,0 +1,31 @@
+{
+  "name": "event-booking-backend",
+  "version": "1.0.0",
+  "description": "REST API for the Event Ticket Booking System (Express + PostgreSQL)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node src/db/migrate.js",
+    "seed:admin": "node src/db/seedAdmin.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
