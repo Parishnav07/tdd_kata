@@ -56,14 +56,14 @@ function buildSearchClause({ name, venue, category, from, to, minPrice, maxPrice
   return { where: conditions.length ? `WHERE ${conditions.join(' AND ')}` : '', params };
 }
 
-/** Data access for the `events` table. */
-export function createEventRepository(pool) {
+/** Data access for the `events` table. `db` is the pool or a transaction client. */
+export function createEventRepository(db) {
   return {
     async create(event) {
       const fields = Object.keys(event);
       const placeholders = fields.map((_, i) => `$${i + 1}`);
       try {
-        const { rows } = await pool.query(
+        const { rows } = await db.query(
           `INSERT INTO events (${fields.map((f) => COLUMNS[f]).join(', ')})
            VALUES (${placeholders.join(', ')}) RETURNING *`,
           fields.map((f) => event[f]),
@@ -75,7 +75,7 @@ export function createEventRepository(pool) {
     },
 
     async findById(id) {
-      const { rows } = await pool.query('SELECT * FROM events WHERE id = $1', [id]);
+      const { rows } = await db.query('SELECT * FROM events WHERE id = $1', [id]);
       return toEvent(rows[0]) ?? null;
     },
 
@@ -85,7 +85,7 @@ export function createEventRepository(pool) {
      */
     async search(filters = {}) {
       const { where, params } = buildSearchClause(filters);
-      const { rows } = await pool.query(
+      const { rows } = await db.query(
         `SELECT * FROM events ${where} ORDER BY starts_at ASC, id ASC`,
         params,
       );
@@ -97,7 +97,7 @@ export function createEventRepository(pool) {
       const fields = Object.keys(changes);
       const assignments = fields.map((f, i) => `${COLUMNS[f]} = $${i + 2}`);
       try {
-        const { rows } = await pool.query(
+        const { rows } = await db.query(
           `UPDATE events SET ${assignments.join(', ')}, updated_at = NOW()
            WHERE id = $1 RETURNING *`,
           [id, ...fields.map((f) => changes[f])],
@@ -108,9 +108,25 @@ export function createEventRepository(pool) {
       }
     },
 
+    /** Reads an event and locks its row until the surrounding transaction ends. */
+    async findByIdForUpdate(id) {
+      const { rows } = await db.query('SELECT * FROM events WHERE id = $1 FOR UPDATE', [id]);
+      return toEvent(rows[0]) ?? null;
+    },
+
+    /** Adds `delta` (may be negative) to the seats available; null if no such event. */
+    async changeSeats(id, delta) {
+      const { rows } = await db.query(
+        `UPDATE events SET seats_available = seats_available + $2, updated_at = NOW()
+         WHERE id = $1 RETURNING *`,
+        [id, delta],
+      );
+      return toEvent(rows[0]) ?? null;
+    },
+
     /** @returns {boolean} whether an event was deleted */
     async delete(id) {
-      const { rowCount } = await pool.query('DELETE FROM events WHERE id = $1', [id]);
+      const { rowCount } = await db.query('DELETE FROM events WHERE id = $1', [id]);
       return rowCount > 0;
     },
   };

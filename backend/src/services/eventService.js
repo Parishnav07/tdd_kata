@@ -1,5 +1,8 @@
-import { NotFoundError } from '../errors.js';
+import { NotFoundError, ValidationError } from '../errors.js';
 import { parseNewEvent, parseEventChanges, parseSearchFilters } from '../validation/eventValidator.js';
+import { wholeNumber } from '../validation/rules.js';
+
+const seatsRule = wholeNumber('Seats to add', { min: 1 });
 
 /** Converts a route parameter into a positive integer id, or 404s. */
 export function parseId(raw, resource = 'Event') {
@@ -22,6 +25,15 @@ export function createEventService({ events }) {
     async update(rawId, input) {
       const id = parseId(rawId);
       const updated = await events.update(id, parseEventChanges(input));
+      if (!updated) throw notFound();
+      return updated;
+    },
+
+    async addSeats(rawId, input = {}) {
+      const id = parseId(rawId);
+      const error = seatsRule(input.seats);
+      if (error) throw new ValidationError(error, { seats: error });
+      const updated = await events.changeSeats(id, input.seats);
       if (!updated) throw notFound();
       return updated;
     },
