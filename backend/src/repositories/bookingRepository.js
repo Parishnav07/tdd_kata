@@ -51,5 +51,28 @@ export function createBookingRepository(db) {
       );
       return findById(rows[0].id);
     },
+
+    /** Reads a booking and locks its row until the surrounding transaction ends. */
+    async findByIdForUpdate(id) {
+      const { rows } = await db.query(`${SELECT_WITH_EVENT} WHERE b.id = $1 FOR UPDATE OF b`, [id]);
+      return toBooking(rows[0]) ?? null;
+    },
+
+    /** All bookings of one user, newest first. */
+    async listByUser(userId) {
+      const { rows } = await db.query(
+        `${SELECT_WITH_EVENT} WHERE b.user_id = $1 ORDER BY b.booked_at DESC, b.id DESC`,
+        [userId],
+      );
+      return rows.map(toBooking);
+    },
+
+    async markCancelled(id) {
+      await db.query(
+        "UPDATE bookings SET status = 'cancelled', cancelled_at = NOW() WHERE id = $1",
+        [id],
+      );
+      return findById(id);
+    },
   };
 }
